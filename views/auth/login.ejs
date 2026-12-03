@@ -1,0 +1,22 @@
+<%- include('../partials/head') %>
+<%- include('../partials/navbar') %>
+<main class="container py-5 flex-grow-1" style="max-width: 460px;">
+  <%- include('../partials/flash') %>
+  <h1 class="h3 mb-3">Entrar no painel</h1>
+  <% if (typeof erroGeral !== 'undefined') { %><div class="alert alert-danger"><%= erroGeral %></div><% } %>
+  <form method="POST" action="/login" novalidate>
+    <div class="mb-3">
+      <label class="form-label" for="username">Usuário</label>
+      <input class="form-control <%= errors.username ? 'is-invalid' : '' %>" id="username" name="username" value="<%= values.username || '' %>" autofocus>
+      <div class="invalid-feedback"><%= errors.username %></div>
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="password">Senha</label>
+      <input class="form-control <%= errors.password ? 'is-invalid' : '' %>" id="password" name="password" type="password">
+      <div class="invalid-feedback"><%= errors.password %></div>
+    </div>
+    <button class="btn btn-success w-100" type="submit">Entrar</button>
+  </form>
+  <p class="mt-3 text-center">Ainda não tem conta? <a href="/register">Cadastre-se</a></p>
+</main>
+<%- include('../partials/footer') %>
