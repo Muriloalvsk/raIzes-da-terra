@@ -46,7 +46,7 @@ middlewares/           requireAuth, locals (usuário/flash), validators, errorHa
 controllers/           recebem a requisição, chamam os models e escolhem a view
 models/                acesso ao banco: User, Categoria, Produtor, Produto, Feira
 views/                 EJS: partials, public, auth, admin, errors
-public/                CSS e imagens estáticas
+public/                CSS e imagens (fotos do Wikimedia Commons; créditos em public/img/CREDITOS.md)
 sql/                   schema.sql e seed.sql
 scripts/               test-db.js e seed.js
 utils/                 formatação, erros de banco, helpers de formulário
