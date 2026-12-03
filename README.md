@@ -4,7 +4,9 @@ Site da **Cooperativa Raízes da Terra**, uma cooperativa fictícia de agriculto
 
 Projeto de extensão da disciplina DEW2 (Web 2). A cooperativa é um **caso simulado** para fins acadêmicos.
 
-**Site publicado:** _(preencher após o deploy)_
+**Site publicado:** https://raizes-da-terra.onrender.com/
+
+**Repositório:** https://github.com/Muriloalvsk/raIzes-da-terra
 
 ## Tecnologias
 
