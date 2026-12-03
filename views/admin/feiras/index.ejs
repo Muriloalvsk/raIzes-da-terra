@@ -1,0 +1,31 @@
+<%- include('../../partials/head') %>
+<%- include('../../partials/navbar') %>
+<main class="container py-4 flex-grow-1">
+  <%- include('../../partials/flash') %>
+  <h1 class="h2 mb-3">Feiras</h1>
+  <%- include('../_menu', { menu: 'feiras' }) %>
+  <a href="/admin/feiras/novo" class="btn btn-success mb-3">+ Nova feira</a>
+  <% if (itens.length === 0) { %>
+    <div class="alert alert-light border">Nenhum registro cadastrado ainda.</div>
+  <% } else { %>
+    <div class="table-responsive">
+      <table class="table table-striped align-middle bg-white">
+        <thead><tr><th>Título</th><th>Data e hora</th><th>Local</th><th class="text-end">Ações</th></tr></thead>
+        <tbody>
+          <% itens.forEach(i => { %>
+            <tr><td><%= i.titulo %></td><td><%= fmtData(i.data_hora) %></td><td><%= i.local %></td>
+              <td class="text-end text-nowrap">
+                <a href="/admin/feiras/<%= i.id %>/editar" class="btn btn-sm btn-outline-success">Editar</a>
+                <form action="/admin/feiras/<%= i.id %>/excluir" method="POST" class="d-inline"
+                      onsubmit="return confirm('Excluir este registro? Essa ação não pode ser desfeita.')">
+                  <button type="submit" class="btn btn-sm btn-outline-danger">Excluir</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</main>
+<%- include('../../partials/footer') %>

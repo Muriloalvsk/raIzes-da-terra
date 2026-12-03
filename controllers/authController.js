@@ -1,13 +1,6 @@
 const bcrypt = require('bcryptjs');
-const { validationResult } = require('express-validator');
 const User = require('../models/User');
-
-// Transforma o resultado do express-validator em { campo: mensagem }.
-const errosPorCampo = (req) => {
-  const out = {};
-  validationResult(req).array().forEach((e) => { if (!out[e.path]) out[e.path] = e.msg; });
-  return out;
-};
+const { errosPorCampo } = require('../utils/forms');
 
 module.exports = {
   registerForm(req, res) {

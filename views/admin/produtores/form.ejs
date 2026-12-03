@@ -1,0 +1,37 @@
+<%- include('../../partials/head') %>
+<%- include('../../partials/navbar') %>
+<main class="container py-4 flex-grow-1" style="max-width: 720px;">
+  <%- include('../../partials/flash') %>
+  <h1 class="h2 mb-3"><%= title %></h1>
+  <% if (erroGeral) { %><div class="alert alert-danger"><%= erroGeral %></div><% } %>
+  <form method="POST" action="<%= action %>" novalidate>
+    <div class="mb-3">
+      <label class="form-label" for="nome">Nome</label>
+      <input class="form-control <%= errors.nome ? 'is-invalid' : '' %>" id="nome" name="nome" type="text" value="<%= values.nome || '' %>">
+      <div class="invalid-feedback"><%= errors.nome %></div>
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="cidade">Cidade</label>
+      <input class="form-control <%= errors.cidade ? 'is-invalid' : '' %>" id="cidade" name="cidade" type="text" value="<%= values.cidade || '' %>">
+      <div class="invalid-feedback"><%= errors.cidade %></div>
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="telefone">Telefone</label>
+      <input class="form-control <%= errors.telefone ? 'is-invalid' : '' %>" id="telefone" name="telefone" type="text" value="<%= values.telefone || '' %>">
+      <div class="invalid-feedback"><%= errors.telefone %></div>
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="imagem_url">URL da imagem (opcional)</label>
+      <input class="form-control <%= errors.imagem_url ? 'is-invalid' : '' %>" id="imagem_url" name="imagem_url" type="text" value="<%= values.imagem_url || '' %>">
+      <div class="invalid-feedback"><%= errors.imagem_url %></div>
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="descricao">Descrição</label>
+      <textarea class="form-control <%= errors.descricao ? 'is-invalid' : '' %>" id="descricao" name="descricao" rows="3"><%= values.descricao || '' %></textarea>
+      <div class="invalid-feedback"><%= errors.descricao %></div>
+    </div>
+    <button type="submit" class="btn btn-success">Salvar</button>
+    <a href="/admin/produtores" class="btn btn-outline-secondary">Cancelar</a>
+  </form>
+</main>
+<%- include('../../partials/footer') %>

@@ -3,12 +3,7 @@ const Produtor = require('../models/Produtor');
 const Produto = require('../models/Produto');
 const Feira = require('../models/Feira');
 const { httpError } = require('../middlewares/errorHandler');
-
-// Converte o :id da URL em número inteiro positivo; senão, 404.
-function idDaUrl(req) {
-  if (!/^\d+$/.test(req.params.id)) throw httpError(404);
-  return Number(req.params.id);
-}
+const { idDaUrl } = require('../utils/forms');
 
 module.exports = {
   async home(req, res) {

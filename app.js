@@ -11,6 +11,7 @@ const locals = require('./middlewares/locals');
 const { notFound, errors } = require('./middlewares/errorHandler');
 const publicRoutes = require('./routes/publicRoutes');
 const authRoutes = require('./routes/authRoutes');
+const adminRoutes = require('./routes/adminRoutes');
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -41,6 +42,7 @@ app.use(locals);
 
 app.use('/', publicRoutes);
 app.use('/', authRoutes);
+app.use('/admin', adminRoutes);
 
 app.use(notFound);
 app.use(errors);

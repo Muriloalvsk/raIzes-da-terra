@@ -1,0 +1,32 @@
+<%- include('../../partials/head') %>
+<%- include('../../partials/navbar') %>
+<main class="container py-4 flex-grow-1" style="max-width: 720px;">
+  <%- include('../../partials/flash') %>
+  <h1 class="h2 mb-3"><%= title %></h1>
+  <% if (erroGeral) { %><div class="alert alert-danger"><%= erroGeral %></div><% } %>
+  <form method="POST" action="<%= action %>" novalidate>
+    <div class="mb-3">
+      <label class="form-label" for="titulo">Título</label>
+      <input class="form-control <%= errors.titulo ? 'is-invalid' : '' %>" id="titulo" name="titulo" type="text" value="<%= values.titulo || '' %>">
+      <div class="invalid-feedback"><%= errors.titulo %></div>
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="data_hora">Data e hora</label>
+      <input class="form-control <%= errors.data_hora ? 'is-invalid' : '' %>" id="data_hora" name="data_hora" type="datetime-local" value="<%= values.data_hora || '' %>">
+      <div class="invalid-feedback"><%= errors.data_hora %></div>
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="local">Local</label>
+      <input class="form-control <%= errors.local ? 'is-invalid' : '' %>" id="local" name="local" type="text" value="<%= values.local || '' %>">
+      <div class="invalid-feedback"><%= errors.local %></div>
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="descricao">Descrição</label>
+      <textarea class="form-control <%= errors.descricao ? 'is-invalid' : '' %>" id="descricao" name="descricao" rows="3"><%= values.descricao || '' %></textarea>
+      <div class="invalid-feedback"><%= errors.descricao %></div>
+    </div>
+    <button type="submit" class="btn btn-success">Salvar</button>
+    <a href="/admin/feiras" class="btn btn-outline-secondary">Cancelar</a>
+  </form>
+</main>
+<%- include('../../partials/footer') %>

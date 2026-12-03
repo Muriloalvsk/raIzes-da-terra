@@ -1,0 +1,57 @@
+<%- include('../../partials/head') %>
+<%- include('../../partials/navbar') %>
+<main class="container py-4 flex-grow-1" style="max-width: 720px;">
+  <%- include('../../partials/flash') %>
+  <h1 class="h2 mb-3"><%= title %></h1>
+  <% if (erroGeral) { %><div class="alert alert-danger"><%= erroGeral %></div><% } %>
+  <form method="POST" action="<%= action %>" novalidate>
+    <div class="mb-3">
+      <label class="form-label" for="nome">Nome</label>
+      <input class="form-control <%= errors.nome ? 'is-invalid' : '' %>" id="nome" name="nome" type="text" value="<%= values.nome || '' %>">
+      <div class="invalid-feedback"><%= errors.nome %></div>
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="preco">Preço (ex.: 12,50)</label>
+      <input class="form-control <%= errors.preco ? 'is-invalid' : '' %>" id="preco" name="preco" type="text" value="<%= values.preco || '' %>">
+      <div class="invalid-feedback"><%= errors.preco %></div>
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="unidade">Unidade (kg, un, maço...)</label>
+      <input class="form-control <%= errors.unidade ? 'is-invalid' : '' %>" id="unidade" name="unidade" type="text" value="<%= values.unidade || '' %>">
+      <div class="invalid-feedback"><%= errors.unidade %></div>
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="categoria_id">Categoria</label>
+      <select class="form-select <%= errors.categoria_id ? 'is-invalid' : '' %>" id="categoria_id" name="categoria_id">
+        <option value="">Selecione...</option>
+        <% categorias.forEach(c => { %><option value="<%= c.id %>" <%= String(values.categoria_id) === String(c.id) ? 'selected' : '' %>><%= c.nome %></option><% }) %>
+      </select>
+      <div class="invalid-feedback"><%= errors.categoria_id %></div>
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="produtor_id">Produtor</label>
+      <select class="form-select <%= errors.produtor_id ? 'is-invalid' : '' %>" id="produtor_id" name="produtor_id">
+        <option value="">Selecione...</option>
+        <% produtores.forEach(p => { %><option value="<%= p.id %>" <%= String(values.produtor_id) === String(p.id) ? 'selected' : '' %>><%= p.nome %></option><% }) %>
+      </select>
+      <div class="invalid-feedback"><%= errors.produtor_id %></div>
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="imagem_url">URL da imagem (opcional)</label>
+      <input class="form-control <%= errors.imagem_url ? 'is-invalid' : '' %>" id="imagem_url" name="imagem_url" type="text" value="<%= values.imagem_url || '' %>">
+      <div class="invalid-feedback"><%= errors.imagem_url %></div>
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="descricao">Descrição</label>
+      <textarea class="form-control <%= errors.descricao ? 'is-invalid' : '' %>" id="descricao" name="descricao" rows="3"><%= values.descricao || '' %></textarea>
+      <div class="invalid-feedback"><%= errors.descricao %></div>
+    </div>
+    <div class="form-check mb-3">
+      <input class="form-check-input" type="checkbox" id="disponivel" name="disponivel" <%= values.disponivel ? 'checked' : '' %>>
+      <label class="form-check-label" for="disponivel">Disponível para venda</label>
+    </div>
+    <button type="submit" class="btn btn-success">Salvar</button>
+    <a href="/admin/produtos" class="btn btn-outline-secondary">Cancelar</a>
+  </form>
+</main>
+<%- include('../../partials/footer') %>
