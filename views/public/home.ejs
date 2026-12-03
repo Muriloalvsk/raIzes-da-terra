@@ -1,0 +1,46 @@
+<%- include('../partials/head') %>
+<%- include('../partials/navbar') %>
+<header class="hero text-white">
+  <div class="container py-5">
+    <h1 class="display-5 fw-bold">Do campo direto para a sua mesa</h1>
+    <p class="lead col-lg-7">A Cooperativa Raízes da Terra reúne agricultores familiares que vendem hortaliças, frutas, laticínios, mel, panificados e ovos sem atravessador.</p>
+    <a href="/produtos" class="btn btn-light btn-lg me-2">Ver produtos</a>
+    <a href="/feiras" class="btn btn-outline-light btn-lg">Próximas feiras</a>
+  </div>
+</header>
+<main class="container py-4 flex-grow-1">
+  <%- include('../partials/flash') %>
+
+  <section class="mb-5">
+    <h2 class="h3 mb-3">Próximas feiras</h2>
+    <% if (feiras.length === 0) { %>
+      <p class="text-muted">Nenhuma feira agendada no momento. Volte em breve!</p>
+    <% } else { %>
+      <div class="row g-3">
+        <% feiras.forEach(f => { %>
+          <div class="col-12 col-md-4">
+            <div class="card h-100 border-success">
+              <div class="card-body">
+                <h3 class="h5"><%= f.titulo %></h3>
+                <p class="mb-1">📅 <%= fmtData(f.data_hora) %></p>
+                <p class="mb-0 text-muted">📍 <%= f.local %></p>
+              </div>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    <% } %>
+  </section>
+
+  <section>
+    <h2 class="h3 mb-3">Produtos em destaque</h2>
+    <% if (produtos.length === 0) { %>
+      <p class="text-muted">Nenhum produto disponível no momento.</p>
+    <% } else { %>
+      <div class="row g-3">
+        <% produtos.forEach(p => { %><%- include('../partials/produto-card', { p }) %><% }) %>
+      </div>
+    <% } %>
+  </section>
+</main>
+<%- include('../partials/footer') %>

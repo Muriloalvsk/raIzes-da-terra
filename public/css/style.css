@@ -1,0 +1,17 @@
+:root {
+  --verde: #2f6b3a;
+  --verde-escuro: #1f4a28;
+  --terra: #8a5a2b;
+  --creme: #faf6ee;
+}
+body { background: var(--creme); color: #2b2b2b; }
+.bg-raiz { background-color: var(--verde); }
+.bg-raiz-escuro { background-color: var(--verde-escuro); }
+.hero { background: linear-gradient(135deg, var(--verde-escuro), var(--verde) 60%, var(--terra)); }
+.preco { color: var(--terra); font-weight: 700; }
+.card-produto img, .card img.card-img-top { height: 180px; object-fit: cover; }
+.btn-success { background-color: var(--verde); border-color: var(--verde); }
+.btn-success:hover { background-color: var(--verde-escuro); border-color: var(--verde-escuro); }
+.btn-outline-success { color: var(--verde); border-color: var(--verde); }
+.btn-outline-success:hover { background-color: var(--verde); border-color: var(--verde); }
+a { color: var(--verde); }

@@ -1,0 +1,28 @@
+<%- include('../partials/head') %>
+<%- include('../partials/navbar') %>
+<main class="container py-4 flex-grow-1">
+  <%- include('../partials/flash') %>
+  <nav aria-label="breadcrumb"><ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/produtores">Produtores</a></li>
+    <li class="breadcrumb-item active" aria-current="page"><%= produtor.nome %></li>
+  </ol></nav>
+  <div class="row g-4 mb-4">
+    <div class="col-md-4">
+      <img src="<%= produtor.imagem_url || '/img/sem-foto.svg' %>" class="img-fluid rounded shadow-sm" alt="<%= produtor.nome %>">
+    </div>
+    <div class="col-md-8">
+      <h1 class="h2"><%= produtor.nome %></h1>
+      <p class="text-muted">📍 <%= produtor.cidade %><% if (produtor.telefone) { %> · 📞 <%= produtor.telefone %><% } %></p>
+      <p><%= produtor.descricao %></p>
+    </div>
+  </div>
+  <h2 class="h4 mb-3">Produtos de <%= produtor.nome %></h2>
+  <% if (produtos.length === 0) { %>
+    <p class="text-muted">Este produtor ainda não tem produtos cadastrados.</p>
+  <% } else { %>
+    <div class="row g-3">
+      <% produtos.forEach(p => { %><%- include('../partials/produto-card', { p }) %><% }) %>
+    </div>
+  <% } %>
+</main>
+<%- include('../partials/footer') %>

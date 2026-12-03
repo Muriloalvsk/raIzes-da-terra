@@ -1,0 +1,29 @@
+<%- include('../partials/head') %>
+<%- include('../partials/navbar') %>
+<main class="container py-4 flex-grow-1">
+  <%- include('../partials/flash') %>
+  <nav aria-label="breadcrumb"><ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/produtos">Produtos</a></li>
+    <li class="breadcrumb-item active" aria-current="page"><%= produto.nome %></li>
+  </ol></nav>
+  <div class="row g-4">
+    <div class="col-md-6">
+      <img src="<%= produto.imagem_url || '/img/sem-foto.svg' %>" class="img-fluid rounded shadow-sm" alt="<%= produto.nome %>">
+    </div>
+    <div class="col-md-6">
+      <h1 class="h2"><%= produto.nome %></h1>
+      <p class="text-muted"><%= produto.categoria_nome %></p>
+      <p class="preco fs-3"><%= fmtPreco(produto.preco) %> <small class="text-muted fs-6">/ <%= produto.unidade %></small></p>
+      <p>
+        <% if (produto.disponivel) { %><span class="badge bg-success">Disponível</span>
+        <% } else { %><span class="badge bg-secondary">Indisponível</span><% } %>
+      </p>
+      <p><%= produto.descricao %></p>
+      <% if (produtor) { %>
+        <p class="mb-0">Produzido por <a href="/produtores/<%= produtor.id %>"><%= produtor.nome %></a>
+          <% if (produtor.cidade) { %>(<%= produtor.cidade %>)<% } %></p>
+      <% } %>
+    </div>
+  </div>
+</main>
+<%- include('../partials/footer') %>

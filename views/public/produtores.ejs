@@ -1,0 +1,26 @@
+<%- include('../partials/head') %>
+<%- include('../partials/navbar') %>
+<main class="container py-4 flex-grow-1">
+  <%- include('../partials/flash') %>
+  <h1 class="h2 mb-3">Nossos produtores</h1>
+  <% if (produtores.length === 0) { %>
+    <div class="alert alert-light border">Nenhum produtor cadastrado ainda.</div>
+  <% } else { %>
+    <div class="row g-3">
+      <% produtores.forEach(p => { %>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100 shadow-sm">
+            <img src="<%= p.imagem_url || '/img/sem-foto.svg' %>" class="card-img-top" alt="<%= p.nome %>" loading="lazy">
+            <div class="card-body">
+              <h2 class="h5"><%= p.nome %></h2>
+              <p class="text-muted small mb-2">📍 <%= p.cidade %></p>
+              <p class="small"><%= p.descricao %></p>
+              <a href="/produtores/<%= p.id %>" class="btn btn-outline-success btn-sm">Ver perfil</a>
+            </div>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  <% } %>
+</main>
+<%- include('../partials/footer') %>

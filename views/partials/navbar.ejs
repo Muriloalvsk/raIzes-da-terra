@@ -1,0 +1,30 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-raiz sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="/">🌱 Raízes da Terra</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+            aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" href="/">Início</a></li>
+        <li class="nav-item"><a class="nav-link" href="/produtos">Produtos</a></li>
+        <li class="nav-item"><a class="nav-link" href="/produtores">Produtores</a></li>
+        <li class="nav-item"><a class="nav-link" href="/feiras">Feiras</a></li>
+        <li class="nav-item"><a class="nav-link" href="/contato">Contato</a></li>
+      </ul>
+      <ul class="navbar-nav align-items-lg-center gap-lg-2">
+        <% if (usuario) { %>
+          <li class="nav-item"><a class="nav-link" href="/admin">Painel (<%= usuario.username %>)</a></li>
+          <li class="nav-item">
+            <form action="/logout" method="POST" class="d-inline">
+              <button class="btn btn-outline-light btn-sm" type="submit">Sair</button>
+            </form>
+          </li>
+        <% } else { %>
+          <li class="nav-item"><a class="btn btn-outline-light btn-sm" href="/login">Entrar</a></li>
+        <% } %>
+      </ul>
+    </div>
+  </div>
+</nav>
